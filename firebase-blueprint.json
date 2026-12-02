@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Reserva de horário de cliente na American Pie Barber (contém PII restrito ao administrador).",
+      "type": "object",
+      "properties": {
+        "appointmentId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identificador único do agendamento"
+        },
+        "slotId": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}$",
+          "description": "Chave única data_hora no formato YYYY-MM-DD_HH-MM"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nome completo do cliente"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "description": "Telefone/WhatsApp do cliente"
+        },
+        "phoneHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash SHA-256 do telefone normalizado"
+        },
+        "services": {
+          "type": "array",
+          "description": "Lista de serviços selecionados (1 a 6 itens)"
+        },
+        "promoApplied": {
+          "type": "boolean",
+          "description": "Indica se a promoção de primeiro corte foi aplicada"
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "Valor total calculado em reais"
+        },
+        "appointmentDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Data do agendamento YYYY-MM-DD"
+        },
+        "appointmentTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$",
+          "description": "Horário do agendamento HH:MM"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "description": "Status atual do atendimento"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de criação no servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de atualização no servidor"
+        }
+      },
+      "required": [
+        "appointmentId",
+        "slotId",
+        "customerName",
+        "customerPhone",
+        "phoneHash",
+        "services",
+        "promoApplied",
+        "totalPrice",
+        "appointmentDate",
+        "appointmentTime",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OccupiedSlot": {
+      "title": "OccupiedSlot",
+      "description": "Marcador público sem PII que garante atomicamente a exclusividade de um horário.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "appointmentId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["date", "time", "appointmentId", "createdAt"]
+    },
+    "BlockedSlot": {
+      "title": "BlockedSlot",
+      "description": "Horário bloqueado manualmente pelo administrador.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["date", "time", "reason", "createdAt"]
+    },
+    "CustomerPromoUsage": {
+      "title": "CustomerPromoUsage",
+      "description": "Registro anonimizado (via SHA-256 do telefone) de elegibilidade da promoção de primeiro corte.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["reserved", "completed"]
+        },
+        "appointmentId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["status", "appointmentId", "updatedAt"]
+    },
+    "BarbershopSettings": {
+      "title": "BarbershopSettings",
+      "description": "Configurações operacionais da barbearia gerenciadas pelo administrador.",
+      "type": "object",
+      "properties": {
+        "businessHours": {
+          "type": "object",
+          "description": "Horário de abertura e fechamento"
+        },
+        "lunchBreak": {
+          "type": "object",
+          "description": "Configuração de intervalo de almoço/pausa"
+        },
+        "workingDays": {
+          "type": "array",
+          "description": "Dias da semana de funcionamento (0=Dom..6=Sáb)"
+        },
+        "servicePrices": {
+          "type": "object",
+          "description": "Preços configuráveis dos serviços"
+        },
+        "promotionSettings": {
+          "type": "object",
+          "description": "Configuração da promoção de primeiro corte"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "businessHours",
+        "lunchBreak",
+        "workingDays",
+        "servicePrices",
+        "promotionSettings",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registro de administrador autorizado.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Agendamentos dos clientes com proteção estrita de PII"
+    },
+    "/occupiedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/OccupiedSlot" },
+      "description": "Trava atômica de horários ocupados sem exposição de PII"
+    },
+    "/blockedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BlockedSlot" },
+      "description": "Horários bloqueados manualmente pelo administrador"
+    },
+    "/customerPromoUsage/{phoneHash}": {
+      "schema": { "$ref": "#/entities/CustomerPromoUsage" },
+      "description": "Controle único da promoção de primeiro corte por hash do telefone"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BarbershopSettings" },
+      "description": "Configurações da barbearia"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Lista de administradores autorizados"
+    }
+  }
+}

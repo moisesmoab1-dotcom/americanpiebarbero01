@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #050507;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Neon Electric Blue Focus & Glows */
+.neon-border-blue {
+  box-shadow: 0 0 0 1px rgba(0, 163, 255, 0.35), 0 0 24px -4px rgba(0, 163, 255, 0.25);
+}
+
+.neon-glow-btn {
+  box-shadow:
+    0 10px 28px -6px rgba(0, 163, 255, 0.55),
+    0 0 18px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.neon-glow-btn:hover {
+  box-shadow:
+    0 14px 34px -4px rgba(0, 163, 255, 0.72),
+    0 0 26px rgba(56, 189, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Subtle American Vintage Barber Stripes (restrained hairline) */
+.american-hairline {
+  background: linear-gradient(
+    90deg,
+    #1d4ed8 0%,
+    #00a3ff 35%,
+    #f8fafc 50%,
+    #dc2626 65%,
+    #1d4ed8 100%
+  );
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00a3ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
